@@ -15,11 +15,11 @@ eng:
     converted: "Converted"
     correct_samsys_fetch_params: "Samsys synchronisation is over, New ride sets are available in Ekylibre."
     failed_samsys_fetch_params: "An error occured during Samsys synchronisation."
-    ride_set_message: "
-To synchronize your geolocated trips with your connected sensors, please configure your account in Tools > Integrations"
+    ride_set_message: "To synchronize your geolocated trips with your connected sensors, please configure your account in Tools > Integrations"
     samsys_short_description: Equipment geotracking sensors
     samsys_long_description:  Samsys provides geotracking sensors for equipment monitoring
     samsys_url: https://samsys.fr/
+    equipments_name: "Equipment(s)"
     hard_start: "Hard start"
     hard_stop: "Hard stop"
     partially_converted: "Partially converted"
@@ -28,7 +28,7 @@ To synchronize your geolocated trips with your connected sensors, please configu
     resume: "CV"
     ride: "Ride"
     road: "Total distance"
-    samsys_synchronisation: Samsys synchronisation
+    samsys_synchronisation: "Synchronize ride sets from the last 48 hours"
     scan: "Scan"
     sleep_duration: "Sleep duration"
     start: "Start"
@@ -43,3 +43,7 @@ To synchronize your geolocated trips with your connected sensors, please configu
     ride_set_to_ride_information: "Click on a geolocated ride to view it on a map, then select its different sections to convert it into an intervention"
     road: "Total distance in km"
     to_convert: "To convert"
+    delete_ride_set_processing: "Ride sets are being deleted, you will be notified when they are deleted"
+    samsys_delete_selected_ride_sets: "Delete selected ride sets"
+    success_samsys_destroying_ride_sets: "Selected ride sets have been deleted"
+    failed_destroying_ride_sets: "An error occurred while deleting ride sets"

@@ -1,5 +1,4 @@
 require 'ekylibre-samsys/engine'
-require 'ekylibre-samsys/ext_navigation'
 
 module EkylibreSamsys
   def self.root

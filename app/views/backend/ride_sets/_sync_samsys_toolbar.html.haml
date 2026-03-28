@@ -1,0 +1,7 @@
+- if Integration.find_by(nature: 'samsys').present?
+  - job_running = Preference.get(:samsys_fetch_job_running, false, :boolean)&.value
+  - main_toolbar do |t|
+    = link_to :samsys_synchronisation.tl, synchronize_samsys_samsys_synchronization_path(user_id: current_user.id), class: 'btn btn-default icn btn-load update-job', disabled: job_running
+    - if job_running
+      = content_tag(:i, nil, class: 'bqspinner')
+    = link_to :samsys_delete_selected_ride_sets.tl, delete_selected_ride_sets_samsys_samsys_synchronization_path(user_id: current_user.id, id: 'selected-ride-sets'), class: 'disabled btn btn-default'

@@ -17,6 +17,7 @@ fra:
     samsys_short_description: Géolocalisation des équipements
     samsys_long_description:  Samsys fournit des capteurs de géolocalisation pour le matériel agricole
     samsys_url: https://samsys.fr/
+    equipments_name: "Équipement(s)"
     hard_start: "Début"
     hard_stop: "Fin"
     partially_converted: "Partiellement converti"
@@ -25,7 +26,7 @@ fra:
     resume: "CV"
     ride: "Trajet"
     road: "Distance totale en km"
-    samsys_synchronisation: Synchronisation Samsys
+    samsys_synchronisation: "Synchroniser les trajets des dernières 48h"
     scan: "Balayage"
     sleep_duration: "Temps de pause"
     start: "Démarrer"
@@ -43,3 +44,7 @@ fra:
     correct_samsys_fetch_params: "La synchronisation Samsys est terminée, les %{count} nouveaux trajets sont disponibles dans Ekylibre"
     failed_samsys_fetch_params: "Une erreur s'est produite lors de la synchronisation Samsys\_: %{message}"
     success_destroying_equipment: "L'équipement a été supprimé chez Samsys"
+    delete_ride_set_processing: "Les trajets sont en cours de suppression, vous serez notifié lorsque ces derniers seront supprimés"
+    samsys_delete_selected_ride_sets: "Supprimer les trajets sélectionnés"
+    success_samsys_destroying_ride_sets: "Les trajets sélectionnés ont été supprimés"
+    failed_destroying_ride_sets: "Une erreur s'est produite lors de la suppression des trajets"
