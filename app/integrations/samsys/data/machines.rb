@@ -4,7 +4,10 @@ module Samsys
   module Data
     class Machines
       def result
-        @formated_data ||= call_api
+        # call_api returns nil when the Samsys API response is not a success
+        # (expired token, API down, 4xx/5xx). Coalesce to [] so callers can
+        # safely iterate without raising NoMethodError on nil.
+        @formated_data ||= call_api || []
       end
 
       private
