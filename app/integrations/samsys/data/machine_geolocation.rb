@@ -8,7 +8,8 @@ module Samsys
       end
 
       def result
-        @formated_data ||= call_api
+        # {} rather than nil when the API call is not a success, see Clusters.
+        @formated_data ||= call_api || {}
       end
 
       private

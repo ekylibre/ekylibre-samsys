@@ -15,6 +15,14 @@ module Samsys
       EKYLIBRE_PRODUCT_NATURE_TO_SAMSYS_MACHINE_TYPES = 'ekylibre_product_nature_to_samsys_machine_types.csv'
 
       def create_equipments_at_samsys
+        # Every machine posted to Samsys must belong to a cluster. When the cluster
+        # cannot be read (API down, expired token), abort the outgoing sync instead
+        # of creating machines with a nil cluster at Samsys.
+        if samsys_current_cluster_id.nil?
+          Rails.logger.error 'SAMSYS: no cluster available, skipping equipments creation at Samsys'.red
+          return
+        end
+
         list_of_equipment_variety = %w[tractor trailed_equipment handling_equipment equipment]
         equipments_to_create_at_samsys = Equipment.where(variety: list_of_equipment_variety) - Equipment.where.not(provider: nil).of_provider_vendor('samsys')
 
@@ -80,12 +88,13 @@ module Samsys
 
       private
 
+        # Memoized for the duration of the sync: create_equipments_at_samsys checks
+        # it upfront and post_equipment_at_samsys reads it once per equipment.
+        # Clusters.result is [] (never nil) when the API call fails.
         def samsys_current_cluster_id
-          cluster = ::Samsys::Data::Clusters.result
-          if cluster.any?
-            cluster.first[:id]
-          else
-            nil
+          @samsys_current_cluster_id ||= begin
+            cluster = ::Samsys::Data::Clusters.result
+            cluster.first[:id] if cluster.any?
           end
         end
 

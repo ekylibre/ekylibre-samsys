@@ -5,7 +5,11 @@ module Samsys
     class UserInformation
       class << self
         def result
-          @formated_data ||= call_api
+          # No memoization here: `result` is defined on the singleton class, so a
+          # cached value would live for the whole Ruby process and leak from one
+          # tenant to the next. Callers memoize per sync run instead.
+          # {} rather than nil when the API call is not a success, see Clusters.
+          call_api || {}
         end
 
         private

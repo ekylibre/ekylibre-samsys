@@ -84,11 +84,25 @@ module Samsys
           ride = ::Samsys::Handlers::Rides.new(ride_sets: [ride_set], machine_equipment: machine_equipment)
           ride.bulk_find_or_create
 
-          shape_line_with_buffer = ::Charta.make_line(ride_set.crumbs.order(:read_at).pluck(:geolocation)).simplify(0.0001).to_rgeo.buffer(1)
-          ride_set.update!(shape: shape_line_with_buffer)
+          # Same guard as Handlers::Ride#set_shape_line: an empty crumb list would
+          # make Charta.make_line build an invalid LINESTRING and raise.
+          crumbs = ride_set.crumbs.order(:read_at).pluck(:geolocation)
+          if crumbs.any?
+            shape_line_with_buffer = ::Charta.make_line(crumbs).simplify(0.0001).to_rgeo.buffer(1)
+            ride_set.update!(shape: shape_line_with_buffer)
+          end
         end
 
         def create_association_beetween_product_equipments_and_rideset(ride_set, machines, machine_equipment)
+          # machine_activity[:machines] is nil when Samsys does not report the
+          # machines of an activity: Data::MachineActivities whitelists the keys
+          # with `filter`, so a missing key is simply dropped from the payload.
+          # Logged because this path is a candidate cause for issue #1.
+          if machines.blank?
+            Rails.logger.warn "SAMSYS: activity #{ride_set.provider_data[:id]} reported no machines".yellow
+            return
+          end
+
           machines.each do |machine|
             equipment = Equipment.of_provider_vendor(VENDOR).of_provider_data(:id, machine[:id]).first
             equipment_nature = (equipment === machine_equipment) ? 'main' : 'additional'
@@ -107,7 +121,10 @@ module Samsys
 
         def samsys_machine_counter_association_or_tag(samsys_machine_id)
           samsys_machine = ::Samsys::Data::Machine.new(samsys_machine_id).get_machine
-          if samsys_machine[:tag_ble][:id].present?
+          # {} when the Samsys call failed: fall back to the bare vendor provider.
+          return { vendor: VENDOR } if samsys_machine.blank?
+
+          if samsys_machine[:tag_ble].present? && samsys_machine[:tag_ble][:id].present?
             { vendor: VENDOR, name: 'tag_ble', data: { 
                 id: samsys_machine[:tag_ble][:id], 
                 id_tag: samsys_machine[:tag_ble][:id_tag], 

@@ -5,7 +5,10 @@ module Samsys
     class Clusters
       class << self
         def result
-          call_api
+          # call_api returns nil when the Samsys API response is not a success
+          # (expired token, API down, 4xx/5xx). Coalesce to [] so callers can
+          # safely call .any? without raising NoMethodError on nil.
+          call_api || []
         end
 
         private

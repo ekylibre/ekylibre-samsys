@@ -121,10 +121,13 @@ force: true)
 
         def machine_geolocation(machine_id, machine_equipment)
           machine_geolocation = ::Samsys::Data::MachineGeolocation.new(machine_id: machine_id).result
+          # {} when the Samsys call failed: skip the reading, keep the equipment.
+          return if machine_geolocation[:geometry].blank?
+
           if machine_geolocation[:geometry][:coordinates].present? && machine_equipment.variant.has_indicator?(:geolocation)
             lat_lon = machine_geolocation[:geometry][:coordinates]
             point = ::Charta.new_point(lat_lon[1], lat_lon[0]).to_ewkt
-            read_at = machine_geolocation[:properties][:t]
+            read_at = machine_geolocation.dig(:properties, :t)
             machine_equipment.read!(:geolocation, point, at: read_at, force: true) if point && read_at
           end
         end

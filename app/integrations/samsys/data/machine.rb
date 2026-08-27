@@ -9,7 +9,8 @@ module Samsys
       end
 
       def get_machine
-        fetch
+        # {} rather than nil when the API call is not a success, see Clusters.
+        fetch || {}
       end
 
       def delete_machine

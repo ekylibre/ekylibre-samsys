@@ -8,7 +8,8 @@ module Samsys
       end
 
       def result
-        @formated_data ||= call_api
+        # nil-safe: call_api returns nil on a non-success Samsys API response.
+        @formated_data ||= call_api || []
       end
 
       private

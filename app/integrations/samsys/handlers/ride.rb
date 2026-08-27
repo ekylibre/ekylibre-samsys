@@ -67,7 +67,7 @@ module Samsys
           find_or_create_crumbs_breaks(ride.id, meta_work[:id], meta_work[:breaks]) if meta_work[:breaks].present?
 
           line_shape = set_shape_line(ride)
-          ride.update!(shape: line_shape)
+          ride.update!(shape: line_shape) if line_shape
         end
 
         def initialize_crumbs(ride_id, meta_work_id, meta_work_breaks)
@@ -87,6 +87,9 @@ module Samsys
         # Method needed in case Samsys send ride with only 1 geolocation point
         def set_shape_line(ride)
           crumbs = ride.crumbs.order(:read_at).pluck(:geolocation)
+          # No crumb at all (Samsys returned nothing, or the geolocations call
+          # failed): Charta.make_line would build an empty LINESTRING and raise.
+          return if crumbs.empty?
 
           line_shape = if crumbs.size > 1
                          crumbs
