@@ -12,7 +12,12 @@ module EkylibreSamsys
       app.config.x.restfully_manageable.view_paths << EkylibreSamsys::Engine.root.join('app', 'views')
     end
 
-    initializer :ekylibre_samsys_integration do
+    # `config.to_prepare` et non `initializer` : Rails 7 supprime le chargeur
+    # classique et n'installe le chargeur principal que dans le *finisher*,
+    # après les initialiseurs. La constante d'intégration, qui est du code
+    # applicatif de l'engine, n'y est pas encore autochargeable. `to_prepare`
+    # s'exécute juste après le démarrage, et à chaque rechargement.
+    config.to_prepare do
       Samsys::SamsysIntegration.on_check_success do
         SamsysFetchUpdateCreateJob.perform_later(stopped_on: Time.now.to_s, started_on: (Time.now - 365.days).to_s)
       end
