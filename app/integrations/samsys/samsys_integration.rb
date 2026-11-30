@@ -1,4 +1,3 @@
-require 'rest-client'
 
 module Samsys
   mattr_reader :default_options do
