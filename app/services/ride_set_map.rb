@@ -10,14 +10,14 @@ class RideSetMap
 
   def rides
     resource.rides.map.with_index do |ride, index|
-      shape = [{ shape: Charta.new_geometry(ride.shape), ride: ride.number }]
+      shape = [{ shape: Geo.new_geometry(ride.shape), ride: ride.number }]
       OpenStruct.new({ name: ride.number, linestring: shape, colors: [COLORS[index % COLORS.length]] })
     end
   end
 
   def parcels_near_rides
     near_parcels.map do |parcel|
-      popup_parcel = view.render(partial: 'backend/rides/popup_land_parcel', locals: { parcel: parcel })
+      popup_parcel = view.render(partial: 'backend/rides/popup_land_parcel', formats: [:html], locals: { parcel: parcel })
       header_content = view.content_tag(:span, parcel.name, class: 'sensor-name')
       { name: parcel.name,
         shape: parcel.initial_shape,

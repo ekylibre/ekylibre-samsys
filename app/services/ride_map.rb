@@ -7,15 +7,15 @@ class RideMap
   end
 
   def linestring
-    [{ shape: Charta.new_geometry(resource.shape), ride: resource.number }]
+    [{ shape: Geo.new_geometry(resource.shape), ride: resource.number }]
   end
 
   def pause_crumbs
     @pause_crumbs ||= resource.crumbs.where(nature: 'pause').map do |crumb|
-      pause_popup = view.render(partial: 'popup', locals: { crumb: crumb })
+      pause_popup = view.render(partial: 'popup', formats: [:html], locals: { crumb: crumb })
       header_content = view.content_tag(:span, :pause.tl, class: 'sensor-name')
       {
-        shape: Charta.new_geometry(crumb.geolocation),
+        shape: Geo.new_geometry(crumb.geolocation),
         popup: { header: header_content, content: pause_popup }
       }
     end
@@ -25,14 +25,14 @@ class RideMap
     resource.crumbs.where(nature: %w[hard_start hard_stop]).order(:read_at).map do |crumb|
       {
         name: crumb.nature.tl,
-        shape: Charta.new_geometry(crumb.geolocation)
+        shape: Geo.new_geometry(crumb.geolocation)
       }
     end
   end
 
   def parcels_near_ride
     near_parcels.map do |parcel|
-      popup_parcel = view.render(partial: 'backend/rides/popup_land_parcel', locals: { parcel: parcel })
+      popup_parcel = view.render(partial: 'backend/rides/popup_land_parcel', formats: [:html], locals: { parcel: parcel })
       header_content = view.content_tag(:span, parcel.name, class: 'sensor-name')
       { name: parcel.name,
         shape: parcel.initial_shape,

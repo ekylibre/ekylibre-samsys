@@ -85,10 +85,10 @@ module Samsys
           ride.bulk_find_or_create
 
           # Same guard as Handlers::Ride#set_shape_line: an empty crumb list would
-          # make Charta.make_line build an invalid LINESTRING and raise.
+          # make Geo.make_line build an invalid LINESTRING and raise.
           crumbs = ride_set.crumbs.order(:read_at).pluck(:geolocation)
           if crumbs.any?
-            shape_line_with_buffer = ::Charta.make_line(crumbs).simplify(0.0001).to_rgeo.buffer(1)
+            shape_line_with_buffer = ::Geo.make_line(crumbs).simplify(0.0001).to_rgeo.buffer(1)
             ride_set.update!(shape: shape_line_with_buffer)
           end
         end

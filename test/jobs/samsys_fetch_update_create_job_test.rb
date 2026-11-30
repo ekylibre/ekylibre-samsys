@@ -8,7 +8,7 @@ class SamsysFetchUpdateCreateJobTest < Ekylibre::Testing::ApplicationTestCase::W
     @stopped_on = Time.new(2022, 7, 6, 13, 10, 0)
     @user = User.first
     shape = '{"type":"MultiPolygon","coordinates":[[[[-0.076277,44.623439],[-0.076279,44.623438],[-0.07629,44.623451],[-0.076494,44.623694],[-0.076625,44.623851],[-0.076633,44.62386],[-0.076631,44.623861],[-0.076236,44.62403],[-0.076232,44.624032],[-0.076449,44.624277],[-0.076553,44.624394],[-0.076538,44.624401],[-0.076516,44.624411],[-0.076356,44.62448],[-0.075674,44.624747],[-0.076659,44.625587],[-0.076651,44.625627],[-0.076649,44.625628],[-0.076632,44.625636],[-0.076639,44.625662],[-0.076604,44.625689],[-0.075118,44.626375],[-0.075059,44.626331],[-0.074595,44.625987],[-0.074369,44.625832],[-0.074165,44.625731],[-0.073735,44.625667],[-0.074406,44.625399],[-0.074281,44.625277],[-0.073887,44.624877],[-0.074304,44.624708],[-0.075309,44.624293],[-0.07523,44.624216],[-0.075016,44.624008],[-0.075508,44.623784],[-0.076203,44.623472],[-0.076277,44.623439]]]]}'
-    @cultivable_zone = FactoryBot.create(:cultivable_zone, shape: Charta.new_geometry(JSON.parse(shape)))
+    @cultivable_zone = FactoryBot.create(:cultivable_zone, shape: Geo.new_geometry(JSON.parse(shape)))
     Preference.set!(:language, 'fra')
     Integration.create(nature: 'samsys', parameters: { email: ENV['SAMSYS_TEST_EMAIL'], password: ENV['SAMSYS_TEST_PASSWORD'] })
   end

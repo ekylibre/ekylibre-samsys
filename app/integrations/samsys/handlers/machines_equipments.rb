@@ -126,7 +126,7 @@ force: true)
 
           if machine_geolocation[:geometry][:coordinates].present? && machine_equipment.variant.has_indicator?(:geolocation)
             lat_lon = machine_geolocation[:geometry][:coordinates]
-            point = ::Charta.new_point(lat_lon[1], lat_lon[0]).to_ewkt
+            point = ::Geo.new_point(lat_lon[1], lat_lon[0]).to_ewkt
             read_at = machine_geolocation.dig(:properties, :t)
             machine_equipment.read!(:geolocation, point, at: read_at, force: true) if point && read_at
           end

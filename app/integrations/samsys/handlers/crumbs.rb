@@ -40,7 +40,7 @@ module Samsys
 
         def create_crumb(work_geolocation, index)
           lat_lon = work_geolocation[:geometry][:coordinates]
-          geolocation_crumb = Charta.new_point(lat_lon[1], lat_lon[0]).to_rgeo
+          geolocation_crumb = Geo.new_point(lat_lon[1], lat_lon[0]).to_rgeo
           nature_crumb = if index == 0
                            'hard_start'
                          elsif index == (@work_geolocations_size - 1)
@@ -67,7 +67,7 @@ module Samsys
 
         def create_crumb_break(work_break)
           lat_lon = work_break[:geometry][:coordinates]
-          geolocation_break = Charta.new_point(lat_lon[1], lat_lon[0]).to_rgeo
+          geolocation_break = Geo.new_point(lat_lon[1], lat_lon[0]).to_rgeo
 
           crumb = Crumb.create!(
             nature: 'pause',

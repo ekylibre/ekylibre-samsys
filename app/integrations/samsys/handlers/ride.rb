@@ -38,7 +38,7 @@ module Samsys
         def cultivable_zone
           return unless field
 
-          CultivableZone.shape_matching(Charta.new_geometry(field)).first
+          CultivableZone.shape_matching(Geo.new_geometry(field)).first
         end
 
         def create_ride
@@ -88,7 +88,7 @@ module Samsys
         def set_shape_line(ride)
           crumbs = ride.crumbs.order(:read_at).pluck(:geolocation)
           # No crumb at all (Samsys returned nothing, or the geolocations call
-          # failed): Charta.make_line would build an empty LINESTRING and raise.
+          # failed): Geo.make_line would build an empty LINESTRING and raise.
           return if crumbs.empty?
 
           line_shape = if crumbs.size > 1
@@ -98,7 +98,7 @@ module Samsys
                          crumbs
                        end
 
-          Charta.make_line(line_shape)
+          Geo.make_line(line_shape)
         end
     end
   end
