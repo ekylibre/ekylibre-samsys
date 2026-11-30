@@ -8,7 +8,7 @@ module Samsys
     end
 
     def delete_selected_ride_sets
-      SamsysDeleteSelectedRideSetsJob.perform_later(ride_set_ids: params["ride_set_ids"].map(&:to_i), user_id: params[:user_id])
+      SamsysDeleteSelectedRideSetsJob.perform_later(ride_set_ids: Array(params[:ride_set_ids]).map(&:to_i), user_id: params[:user_id])
       redirect_to backend_ride_sets_path(ride_set_job_notify: :delete_ride_set_processing.tl)
     end
   end
