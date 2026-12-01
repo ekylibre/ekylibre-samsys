@@ -19,6 +19,15 @@ module EkylibreSamsys
         SamsysFetchUpdateCreateJob.perform_later(stopped_on: Time.now.to_s, started_on: (Time.now - 365.days).to_s)
       end
 
+      # Machines of equipments destroyed in Ekylibre are deleted from Samsys
+      Ekylibre::Hook.subscribe(:equipment_destroy) do |data|
+        provider = data[:provider] || {}
+        machine_id = (provider[:data] || {}).with_indifferent_access[:id]
+        if provider[:vendor] == 'samsys' && machine_id.present?
+          SamsysDeleteEquipmentJob.perform_later(equipment_id: machine_id)
+        end
+      end
+
       Samsys::SamsysIntegration.run every: :day do
         if Integration.find_by(nature: 'samsys').present?
           SamsysFetchUpdateCreateJob.perform_now(stopped_on: Time.now.to_s, started_on: (Time.now - 1.days).to_s)
