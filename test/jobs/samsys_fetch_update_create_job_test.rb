@@ -3,6 +3,7 @@ require_relative '../test_helper'
 
 class SamsysFetchUpdateCreateJobTest < Ekylibre::Testing::ApplicationTestCase::WithFixtures
   setup do
+    skip 'Calls the real Samsys API: needs SAMSYS_TEST_EMAIL and SAMSYS_TEST_PASSWORD' unless SAMSYS_LIVE_TESTS
     # dates to match only one ride set of testsynchroequipementsamsys3@gmail.com account
     @started_on = Time.new(2022, 7, 6, 13, 3, 0)
     @stopped_on = Time.new(2022, 7, 6, 13, 10, 0)
